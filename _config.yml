@@ -1,0 +1,8 @@
+title: COMP47460 Machine Learning 复习
+description: 交互复习页与速成复习文档
+theme: jekyll-theme-primer
+markdown: kramdown
+kramdown:
+  input: GFM
+exclude:
+  - README.md
