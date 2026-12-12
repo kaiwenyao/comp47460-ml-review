@@ -3169,11 +3169,15 @@ H₀ 为斜率等于零，备择为不等于零。用 |t| 与临界值比较。d
 - B ✓ Regression　金额有连续大小。
 - C × Clustering　分组不会给具体金额。
 
+> **详细解析**　判断任务类型先看目标变量（target）。月租是连续数值，可以比较大小、计算误差，所以是回归（regression）。分类（classification）的目标是事先定义好的离散类别，比如“贵/中/便宜”，题目没有给这种档位。聚类（clustering）是无监督学习，没有目标列，只能把相似的房子分到一组，不会输出具体金额。
+
 **01-02　A**　监督学习靠什么信号？
 
 - A ✓ Known targets　有答案才能比对预测。
 - B × Unlabelled groups　这种分组没有给出答案。
 - C × Feature scales　量纲只影响表示。
+
+> **详细解析**　监督学习（supervised learning）的“监督”指每个训练样本都带已知答案（target/label）。模型拿预测和答案比对、计算误差，再据此调整。Unlabelled groups 是没有答案的数据，属于无监督学习。Feature scales（特征的量纲或范围）只影响数据怎么表示、要不要归一化，与是否有监督无关。
 
 **01-03　A**　训练表一行是什么？
 
@@ -3181,11 +3185,15 @@ H₀ 为斜率等于零，备择为不等于零。用 |t| 与临界值比较。d
 - B × A feature　特征通常占一列。
 - C × A decision boundary　边界是模型学出的规则。
 
+> **详细解析**　训练表的标准结构：一行是一个 example（也叫 instance、sample），比如一套房；一列是一个 feature，比如面积；目标列单独存放。Feature 是列，不是行。Decision boundary 是模型训练后学出来的分类规则，不会出现在原始数据表里。考试中 N×D 矩阵就是 N 个样本、D 个特征。
+
 **01-04　B**　哪个数字编码本质是无序类别？
 
 - A × Floor area　面积差有定量意义。
 - B ✓ Postal district ID　代码只指地区。
 - C × Walking time　时长能比较差值。
+
+> **详细解析**　Nominal（名义）特征的取值只是标签，没有顺序，也不能做加减。邮政区号虽然写成数字，D4 − D2 并没有意义，所以是 nominal。面积和步行时间都是真正的数值（numeric），差值有实际含义，比如“多 10 平米”“远 5 分钟”。计算距离时，nominal 特征要用 overlap（相同记 0，不同记 1），不能直接相减。
 
 **01-05　C**　提前预测期末成绩不能用哪列？
 
@@ -3193,11 +3201,15 @@ H₀ 为斜率等于零，备择为不等于零。用 |t| 与临界值比较。d
 - B × Prior attendance　过去的出勤可作线索。
 - C ✓ The final grade itself　把答案放进输入会泄漏。
 
+> **详细解析**　这是数据泄漏（data leakage）。要预测的目标本身，或者预测时还拿不到的信息，绝不能放进输入。把期末成绩当输入去预测期末成绩，训练和测试都会近乎满分，实际使用时却根本拿不到这一列。之前的测验分数和出勤记录在预测时已经知道，是合理的特征。
+
 **01-06　C**　泛化看什么？
 
 - A × Storage of training rows　记忆容量不能代表新题表现。
 - B × Number of parameters　参数量是模型规模。
 - C ✓ Performance on unseen examples　关键是新题表现。
+
+> **详细解析**　泛化（generalisation）指模型在没见过的数据（unseen examples）上的表现，这是机器学习的最终目标。能存下多少训练数据，只说明记得住多少，不代表会做新题。参数数量描述模型复杂度，参数多可能泛化更好，也可能过拟合，二者不等价。评估泛化要用独立的测试集或交叉验证。
 
 **01-07　B**　哪个是惰性学习？
 
@@ -3205,11 +3217,15 @@ H₀ 为斜率等于零，备择为不等于零。用 |t| 与临界值比较。d
 - B ✓ kNN　预测时才找邻居。
 - C × A trained feedforward network　权重事先学好。
 
+> **详细解析**　Lazy learning（惰性学习）在训练时几乎什么都不做，只存下样本，到预测时才计算。kNN 就是这样：每来一个查询，才去计算它到所有训练点的距离。决策树训练时已经选好所有分裂规则，前馈网络训练时已经学好权重，它们都属于 eager learning（急切学习）：训练慢、预测快。
+
 **01-08　A**　直线模型两边误差都大？
 
 - A ✓ Underfitting　直线可能抓不住弯曲趋势。
 - B × Memorisation of noise　背噪声通常训练误差小。
 - C × Ideal generalisation　两个误差都大谈不上理想。
+
+> **详细解析**　训练误差和验证误差都很高，说明模型连训练数据的规律都没抓住，是欠拟合（underfitting）。典型原因是模型太简单，比如用直线去拟合弯曲的趋势。背噪声（memorisation，即过拟合）的特征是训练误差很低、验证误差高，和题干不符。两边误差都大，谈不上理想泛化。解决办法是换更灵活的模型或者加特征。
 
 **01-09　A**　深树背熟训练答案却做错新题？
 
@@ -3217,11 +3233,15 @@ H₀ 为斜率等于零，备择为不等于零。用 |t| 与临界值比较。d
 - B × Underfitting　欠拟合往往连训练都差。
 - C × Unsupervised learning　训练使用了标签。
 
+> **详细解析**　训练集几乎全对、新数据表现差，训练误差和测试误差差距很大，是过拟合（overfitting）的典型信号。很深的树可以为每个训练样本单独长出分支，连噪声也一起记住了。欠拟合在训练集上就已经表现很差。题干明确说用了训练标签（labels），所以也不是无监督学习。补救办法：剪枝、限制深度、增加数据。
+
 **01-10　A**　哪步限定可选的模型形状？
 
 - A ✓ Representation　定义能表达哪些函数。
 - B × Evaluation　评分衡量候选好坏。
 - C × Optimisation　在候选里搜索。
+
+> **详细解析**　学习的三要素：representation 决定模型“能表达哪些函数”，也就是假设空间（比如所有直线、所有决策树）；evaluation 给每个候选打分；optimisation 在假设空间里搜索得分最好的那个。“限定可选的模型形状”就是 representation。后两者都在已经确定的假设空间里工作。
 
 **01-11　B**　哪一部分给候选模型打分？
 
@@ -3229,11 +3249,15 @@ H₀ 为斜率等于零，备择为不等于零。用 |t| 与临界值比较。d
 - B ✓ Evaluation　损失量化表现。
 - C × Optimisation　依据评分调整参数。
 
+> **详细解析**　Evaluation（评估）就是评分函数，比如误差平方和、准确率、似然，用来量化一个候选模型有多好。Representation 只定义候选的范围，不负责打分。Optimisation 会利用这个分数决定往哪个方向调参数，但它本身不是评分。记法：先定能选什么（R），再定怎么打分（E），最后去找最高分（O）。
+
 **01-12　C**　梯度下降承担哪种角色？
 
 - A × Labelling　不会替数据贴真值标签。
 - B × Representation　模型形式已给定。
 - C ✓ Optimisation　沿降损方向搜索。
+
+> **详细解析**　梯度下降是在既定的模型形式里，沿着损失下降最快的方向迭代调整参数，所以属于 optimisation（优化）。它不改变模型能表达什么（representation 已经给定），也不负责给数据贴标签。同属 optimisation 的还有 ID3 的贪心建树、k-Means 的交替更新。
 
 **01-13　B**　行动后靠奖励学习？
 
@@ -3241,17 +3265,23 @@ H₀ 为斜率等于零，备择为不等于零。用 |t| 与临界值比较。d
 - B ✓ Reinforcement learning　用反馈调整策略。
 - C × Ordinary labelled classification　没有逐步给出正确动作标签。
 
+> **详细解析**　强化学习（reinforcement learning）的特点：agent 采取行动，环境返回奖励或惩罚，agent 据此调整策略。训练过程中没有人告诉它每一步的“正确动作”，这和监督分类不同。聚类只按相似度分组，不涉及行动和奖励。这一题来自 Big Ideas 讲座里对几种学习范式的比较。
+
 **01-14　A**　遮住词让模型补全？
 
 - A ✓ Self-supervised learning　目标由原文构造。
 - B × External cluster validation　没有外部参照来评价簇。
 - C × Manual annotation　目标无需人工逐个填写。
 
+> **详细解析**　自监督学习（self-supervised learning）的训练目标是从数据本身构造出来的：把句子里的某个词遮住，让模型根据上下文预测它，原文就是答案，不需要人工标注。所以不是 manual annotation。External cluster validation 是用外部类别评价聚类结果，与这道题无关。大语言模型的预训练就是这种方式。
+
 **01-15　B**　输出取消概率再判断是否取消？
 
 - A × Continuous regression　概率是中间得分，目标为类别。
 - B ✓ Binary classification　最终目标是两个类别。
 - C × Clustering　取消标签有明确含义。
+
+> **详细解析**　任务类型看最终目标，不看中间输出。模型先输出“取消的概率”（0 到 1 之间的连续数），但最后要判成 yes 或 no 两类，所以是二分类（binary classification）。概率只是中间分数，常配合阈值（比如 0.5）使用。逻辑回归名字里虽有“回归”，用途也是分类，这是常见陷阱。取消标签有明确含义，不是聚类。
 
 ## 02　Evaluation in ML
 
@@ -3261,11 +3291,15 @@ H₀ 为斜率等于零，备择为不等于零。用 |t| 与临界值比较。d
 - B ✓ Precision　分母是 TP+FP。
 - C × Specificity　看真负例中放过多少。
 
+> **详细解析**　“在报正的样本里有多少是真的正类”就是 Precision = TP / (TP + FP)，分母是所有被预测为正的样本，也就是混淆矩阵中“预测为正”的那一列。Recall 的分母是所有实际为正的样本（TP + FN），看的是“行”。Specificity = TN / (TN + FP)，关注负类。口诀：Precision 看预测列，Recall 看真实行。
+
 **02-02　B**　灵敏度是哪项？
 
 - A × Precision　条件是预测正。
 - B ✓ Recall　真阳性率就是召回率。
 - C × Specificity　这是真阴性率。
+
+> **详细解析**　Sensitivity（灵敏度）= TPR（真阳性率）= Recall = TP / (TP + FN)，三个名字指同一个量，即实际正类中被找出来的比例。Precision 的条件是“预测为正”，方向不同。Specificity 是负类的 recall（TNR）。医学文献常说 sensitivity/specificity，机器学习常说 recall/precision，考试两种叫法都可能出现。
 
 **02-03　C**　实际正却判负？
 
@@ -3273,11 +3307,15 @@ H₀ 为斜率等于零，备择为不等于零。用 |t| 与临界值比较。d
 - B × TN　真实类别必须为负。
 - C ✓ FN　正例被漏掉。
 
+> **详细解析**　先看真实类别：实际为正；再看预测：判成负。这个正例被漏掉了，是假阴性 FN（False Negative）。命名规则：第二个字母（P/N）表示预测结果，第一个字母（T/F）表示预测对不对。FP 是实际为负却被判成正（误报）；TN 要求实际为负且判为负。漏报变多会让 Recall 下降。
+
 **02-04　A**　误报率用哪批人作分母？
 
 - A ✓ FP + TN　实际负例全集。
 - B × TP + FP　预测正例全集。
 - C × TP + FN　实际正例全集。
+
+> **详细解析**　FPR = FP / (FP + TN)，分母是所有实际为负的样本，表示“负例中被误报为正的比例”。TP + FP 是预测为正的总数，是 Precision 的分母；TP + FN 是实际为正的总数，是 Recall 的分母。最常见的错误是把 FP / (TP + FP) 当成 FPR，那其实是 1 − Precision（false discovery rate）。FPR = 1 − Specificity。
 
 **02-05　A**　哪个是查准和查全的调和平均？
 
@@ -3285,11 +3323,15 @@ H₀ 为斜率等于零，备择为不等于零。用 |t| 与临界值比较。d
 - B × Accuracy　全体中猜对的比例。
 - C × BAR　平均两类召回率。
 
+> **详细解析**　F1 = 2PR / (P + R)，是 Precision 和 Recall 的调和平均。调和平均对较小的那一项更敏感：只要其中一项很低，F1 就低，所以能防止“只顾一头”。等价写法 F1 = 2TP / (2TP + FP + FN) 更方便计算。Accuracy 看整体猜对的比例；BAR 平均的是两类的 recall，不是 P 和 R。
+
 **02-06　B**　一直猜大类会让什么看似很高？
 
 - A × Minority recall　少数类全漏。
 - B ✓ Overall accuracy　大类数量能撑高总分。
 - C × Recall of both classes　只能照顾其中一类。
+
+> **详细解析**　这是准确率陷阱（accuracy paradox）。比如 95% 的样本是负类，模型一律预测负类，accuracy 就有 95%，看上去很好，但少数类的 recall 是 0，一个正例都没找到。所以类别不平衡时，accuracy 会误导，要看各类 recall、F1 或 BAR。总是猜大类的模型不可能让两类 recall 都高。
 
 **02-07　B**　平衡准确率平均哪两项？
 
@@ -3297,11 +3339,15 @@ H₀ 为斜率等于零，备择为不等于零。用 |t| 与临界值比较。d
 - B ✓ TPR and TNR　正负类各一次召回。
 - C × Precision and recall　这两项用于 F1。
 
+> **详细解析**　BAR（Balanced Accuracy Rate）= (TPR + TNR) / 2，正类 recall 和负类 recall 各占一半权重，所以不受类别比例影响。一律猜多数类时 BAR 只有 0.5，能暴露准确率陷阱。TPR 和 FPR 是画 ROC 曲线用的两个轴；Precision 和 Recall 是算 F1 用的。BER = 1 − BAR。
+
 **02-08　B**　ROC 横纵轴依次是什么？
 
 - A × TPR, FPR　顺序反了。
 - B ✓ FPR, TPR　先误报再召回。
 - C × Recall, precision　这是另一类曲线。
+
+> **详细解析**　ROC 曲线横轴是 FPR（误报率），纵轴是 TPR（召回率）。依次调整判正阈值，每个阈值得到一个 (FPR, TPR) 点，连起来就是曲线。把轴写反是常见丢分点。Recall 对 Precision 画出来的是另一种曲线（PR curve），在类别非常不平衡时常用。
 
 **02-09　B**　下调判正门槛有什么变化？
 
@@ -3309,11 +3355,15 @@ H₀ 为斜率等于零，备择为不等于零。用 |t| 与临界值比较。d
 - B ✓ TPR cannot decrease　原来报正的仍报正。
 - C × Precision must increase　新纳入的可能多为误报。
 
+> **详细解析**　降低判正阈值，原来判为正的样本仍然是正，还会新增一些样本被判成正。所以 TP 只增不减，TPR 不会下降；FP 也只增不减，FPR 也不会下降，说“FPR 一定下降”是错的。新增的正预测里如果误报居多，Precision 反而会下降，所以“Precision 一定上升”也错。这就是 ROC 曲线单调向右上方走的原因。
+
 **02-10　C**　ROC 最理想的位置？
 
 - A × Top right　也把负例全拦了。
 - B × Bottom left　没有召回正例。
 - C ✓ Top left　零误报且全召回。
+
+> **详细解析**　ROC 平面的左上角 (0, 1) 表示 FPR = 0、TPR = 1：没有误报，正例全部找回，是完美分类器。右上角 (1, 1) 是把所有样本都判成正，正例全找到了，但负例也全被误报。左下角 (0, 0) 是全部判负。对角线代表随机猜测，AUC = 0.5。曲线越靠近左上角，AUC 越大。
 
 **02-11　B**　为什么对多折取平均？
 
@@ -3321,11 +3371,15 @@ H₀ 为斜率等于零，备择为不等于零。用 |t| 与临界值比较。d
 - B ✓ Less dependence on one unlucky split　轮流测试使单次运气影响更小。
 - C × All bias disappears　划分和数据偏差仍可能存在。
 
+> **详细解析**　只划一次训练/测试集，结果可能碰巧落在一个特别容易或特别难的划分上，估计不稳定。k 折交叉验证让每份数据轮流当一次测试集，再对 k 次结果取平均，降低单次划分的运气影响。它每一折都要重新训练，所以“不需要训练”是错的。它也不能消除所有偏差，比如数据本身有偏，交叉验证无法纠正。
+
 **02-12　A**　一遍标准交叉验证每行测试几次？
 
 - A ✓ Once　每行只属于一个留出折。
 - B × In every fold　其他轮它用于训练。
 - C × Never　那就没有独立折来测。
+
+> **详细解析**　标准 k 折交叉验证把数据分成互不重叠的 k 份。每一轮用其中一份测试、其余 k − 1 份训练。所以每行数据恰好在一次测试中出现，在另外 k − 1 轮里用于训练。“每一折都测试”与“训练和测试不重叠”矛盾；“从不测试”则无法评估。LOOCV 是 k = N 的特例。
 
 **02-13　A**　三部分划分用哪个调参？
 
@@ -3333,17 +3387,23 @@ H₀ 为斜率等于零，备择为不等于零。用 |t| 与临界值比较。d
 - B × Final test set　反复挑选会污染评估。
 - C × Training score alone　容易选到背答案的模型。
 
+> **详细解析**　三分法：训练集用来拟合参数，验证集用来比较超参数（比如 k 值、树深）、选模型，测试集只在最后用一次，给出独立评估。如果用测试集挑参数，测试结果就被“偷看”过，会高估泛化能力。只看训练分数，会选到最复杂、最会背答案的模型。
+
 **02-14　A**　交叉验证时何时拟合缩放范围？
 
 - A ✓ Inside each training fold　留出数据不参与拟合。
 - B × Before splitting all rows　提前看到了留出折。
 - C × On each test fold alone　两边会用不同尺子。
 
+> **详细解析**　归一化的 min/max、均值、方差都是从数据里“学”出来的，必须只用当前这一折的训练部分来计算，然后用同一把“尺子”去变换这一折的测试部分。如果在划分之前用全部数据计算，测试折的信息就泄漏进了训练过程。如果在测试折上单独计算，训练和测试用的尺子不同，数值不可比。特征选择、PCA 也遵循同样的规则。
+
 **02-15　C**　第一类错误是什么？
 
 - A × Failing to reject a false null　这是第二类错误。
 - B × Rejecting a false null　这是正确检测。
 - C ✓ Rejecting a true null　把不存在的差异报出来。
+
+> **详细解析**　第一类错误（Type I）：原假设 H₀ 其实为真，却被拒绝了，相当于报了一个不存在的效应（假阳性），发生概率就是显著性水平 α。第二类错误（Type II）：H₀ 为假却没能拒绝，属于漏报。“拒绝一个错误的 H₀”是正确的判断，不是错误。记法：Type I 是“冤枉好人”，Type II 是“放走坏人”。
 
 ## 03　k-Nearest Neighbours
 
@@ -3353,11 +3413,15 @@ H₀ 为斜率等于零，备择为不等于零。用 |t| 与临界值比较。d
 - B × Sum of absolute differences　沿坐标轴累计。
 - C × Overlap alone　只看相等会丢失大小。
 
+> **详细解析**　欧氏距离 d = √Σ(qᵢ − pᵢ)² 就是空间中两点间的直线距离：逐维求差、平方、相加，最后开一次根号。各列单位相同、尺度可比时最常用（例如 Iris 的 4 个 cm 特征）。绝对差之和是曼哈顿距离，沿坐标轴走“城市街区”路线。Overlap 只看是否相等，用于类别特征，会丢掉数值大小的信息。
+
 **03-02　A**　为什么先归一化？
 
 - A ✓ To limit domination by large ranges　统一不同尺子的跨度。
 - B × To remove all outliers　极端值仍在。
 - C × To supply class labels　缩放不产生标签。
+
+> **详细解析**　距离会把各列的差值直接相加。如果体重范围是 50–150、酒精量范围是 1–16，体重差会远大于酒精差，几乎决定整个距离。Min-max 归一化把每列缩放到 [0, 1]，让各特征的贡献可比。归一化不能去除离群值（极端值仍然极端），也不会产生类别标签。
 
 **03-03　A**　不同颜色的重叠距离？
 
@@ -3365,11 +3429,15 @@ H₀ 为斜率等于零，备择为不等于零。用 |t| 与临界值比较。d
 - B × Zero　相同才记零。
 - C × Their alphabetical gap　字母顺序没有颜色距离意义。
 
+> **详细解析**　Overlap 函数用于 nominal（类别）特征：取值相同，局部距离记 0；不同记 1。红和蓝不同，所以是 1。按字母顺序算差值毫无意义，因为颜色之间没有顺序和大小。全是类别特征时，把各列的 overlap 加起来就是 Hamming distance（不同特征的个数）。
+
 **03-04　C**　餐量等级如何比较？
 
 - A × Use the word lengths　文字长度不表示餐量。
 - B × Treat names as real measurements　没有物理读数。
 - C ✓ Compare ranked positions　顺序传达信息。
+
+> **详细解析**　Ordinal（有序）特征的取值有顺序但没有物理单位，比如 None < Snack < Lunch < Full。做法是先排名次（1, 2, 3, 4），再算名次差，Tutorial 里还会除以等级数做归一化：|2 − 4| / 4 = 0.5。文字长度和餐量没有关系；把类别名当真实测量值也不对。
 
 **03-05　B**　近邻的 k 指什么？
 
@@ -3377,11 +3445,15 @@ H₀ 为斜率等于零，备择为不等于零。用 |t| 与临界值比较。d
 - B ✓ Number of neighbours consulted　只让最近的这些样本投票。
 - C × Number of possible classes　类别取决于标签。
 
+> **详细解析**　kNN 里的 k 是参与投票的最近邻数量，只有离查询最近的 k 个训练样本会投票。特征数是数据的列数 D，类别数由标签决定，都与 k 无关。注意区分：k-Means 里的 k 是簇的个数，两个“k”含义不同，考试常拿来对比。
+
 **03-06　A**　哪些记录能投票？
 
 - A ✓ The k smallest distances　只看局部。
 - B × The k largest distances　这些最不相似。
 - C × Only correctly classified rows　事先不知道查询真值。
+
+> **详细解析**　普通 kNN 计算查询到所有训练点的距离，按距离升序排列，只取距离最小的 k 个来投票。距离最大的点最不相似，不应该投票。“只让分类正确的行投票”不可行：预测时不知道查询的真实类别，也就无法判断谁“正确”。
 
 **03-07　B**　错标点恰好最近，谁最危险？
 
@@ -3389,11 +3461,15 @@ H₀ 为斜率等于零，备择为不等于零。用 |t| 与临界值比较。d
 - B ✓ 1-NN　只有它一票。
 - C × A constant majority rule　不专门依赖最近点。
 
+> **详细解析**　1-NN 只看最近的一个邻居，如果这个邻居恰好标错了，预测就跟着错，没有任何纠正机会。k 较大时，其他干净邻居的票可以压过这一个错误。始终预测多数类的规则根本不看最近的点，所以不受影响（虽然它本身很粗糙）。这说明 k 太小时方差大、对噪声敏感。
+
 **03-08　B**　k 接近训练集大小会怎样？
 
 - A × Predictions rely only on the nearest point　这是很小的 k。
 - B ✓ Predictions favour the global majority　局部差异被淹没。
 - C × The feature count increases　k 不改列数。
+
+> **详细解析**　k 越大，投票范围越大，局部信息被稀释。k 接近训练集大小时，几乎所有样本都参与投票，预测会趋向全局多数类，对任何查询都给出相近的答案，属于高偏差、欠拟合。只依赖最近一个点是 k = 1 的情形。k 只影响投票的人数，不改变特征的列数。
 
 **03-09　A**　正距离下怎样偏爱近邻？
 
@@ -3401,11 +3477,15 @@ H₀ 为斜率等于零，备择为不等于零。用 |t| 与临界值比较。d
 - B × d　远邻反而更重。
 - C × A common constant　等于普通票。
 
+> **详细解析**　加权 kNN 让近邻的票更重，常用权重 w = 1/d：距离越小，分母越小，权重越大。如果用 w = d，远邻的权重反而更大，方向反了。所有邻居用同一个常数权重，就退化成普通的不加权投票。Tutorial 里加权 4-NN 用 1/d 化解了 2 比 2 的平票。
+
 **03-10　A**　遇到零距离先做什么？
 
 - A ✓ Handle exact matches separately　倒数在零处无定义。
 - B × Divide by zero as usual　算式没有有限值。
 - C × Discard all exact matches　丢掉最相似的证据。
+
+> **详细解析**　d = 0 时 1/d 没有定义（除以零）。标准做法是先单独处理精确匹配：直接采用该训练样本的类别；如果有多个距离为 0 的点，就在它们之间投票。直接除以零算不出有限值。把精确匹配丢掉更不对，因为它是最相似、最有力的证据。
 
 **03-11　C**　奇数 k 可以避免什么？
 
@@ -3413,11 +3493,15 @@ H₀ 为斜率等于零，备择为不等于零。用 |t| 与临界值比较。d
 - B × All weighted ties　权重总和可能相同。
 - C ✓ Equal class vote counts　两类等票需要偶数总票。
 
+> **详细解析**　二分类普通投票时，k 取奇数，两类票数之和是奇数，不可能出现“票数相等”的平局。但奇数 k 不能阻止两个点到查询的距离恰好相等（排名并列），也不能阻止加权投票的权重总和相同。多分类时，奇数 k 也可能平票，比如 k = 3、三类各一票。
+
 **03-12　C**　怎样公平选择 k？
 
 - A × Pick using final test accuracy　泄漏测试反馈。
 - B × Always pick the smallest value　噪声可能使小 k 很差。
 - C ✓ Compare candidates on the same validation folds　统一验证条件。
+
+> **详细解析**　选 k 是调超参数，应该在相同的验证折上比较所有候选 k 的表现，选最优的，然后再用独立的测试集评估一次。用最终测试集的准确率来挑 k，会把测试信息泄漏到模型选择里。“总选最小的 k”不对：k = 1 对噪声最敏感。
 
 **03-13　B**　哪种方案适合混合属性？
 
@@ -3425,17 +3509,23 @@ H₀ 为斜率等于零，备择为不等于零。用 |t| 与临界值比较。d
 - B ✓ Sum suitable per-feature distances　每列按自身类型处理。
 - C × Include the unknown label　预测前根本不知道标签。
 
+> **详细解析**　混合特征（numeric + nominal + ordinal）要用异构距离（heterogeneous distance）：每列按自己的类型选局部距离，数值列用归一化后的绝对差，类别列用 overlap，有序列用名次差，再把局部距离加起来。把类别编码直接相减，会制造出不存在的远近关系。标签是要预测的东西，预测前不知道，不能参与距离计算。
+
 **03-14　B**　常量列做极差缩放会怎样？
 
 - A × Every value becomes one automatically　零除没有这个结果。
 - B ✓ The denominator is zero　最大值等于最小值。
 - C × The range grows　相同数据没有跨度。
 
+> **详细解析**　Min-max 公式 z = (x − min) / (max − min)。如果某列所有值都相同，max = min，分母为 0，公式没有定义，不会自动得到 1，范围也不会变大。实际上这列对区分训练样本没有帮助，通常可以直接删掉，或者把它的局部距离统一记为 0。
+
 **03-15　C**　惰性分类器把主要工作放哪？
 
 - A × An offline tree-building phase　近邻不用长树。
 - B × A backpropagation pass　没有网络权重需要反传。
 - C ✓ Query time　收到问题才比较旧例。
+
+> **详细解析**　惰性学习器把主要计算推迟到查询时：训练阶段只存数据，每来一个新样本，才计算距离、排序、投票。离线建树是决策树（eager）的做法，反向传播是神经网络（eager）的做法，kNN 都没有。代价是预测慢，每次都要扫描全部训练数据。
 
 ## 04　Decision Trees
 
@@ -3445,11 +3535,15 @@ H₀ 为斜率等于零，备择为不等于零。用 |t| 与临界值比较。d
 - B × A nearest-neighbour list　这不是树的决策方式。
 - C ✓ A feature test　根据属性决定分支。
 
+> **详细解析**　决策树的内部节点存放一个特征测试（feature test），例如 “Hair = ?”，根据取值把样本送进不同分支。最终的类别结论只放在叶子（leaf）上。树做决策靠沿路径回答条件，不靠计算距离，所以不存近邻列表。根节点是第一个内部节点。
+
 **04-02　A**　什么叫纯节点？
 
 - A ✓ All examples share a label　没有类别不确定性。
 - B × All features have distinct values　特征多样不代表同类。
 - C × All classes are equally frequent　这会增加混乱。
+
+> **详细解析**　纯节点（pure node）指节点里的所有样本类别相同，此时熵为 0，没有任何不确定性，建树在这里停止。特征取值多样和纯度无关。各类数量相等恰恰是最不纯的情况：二分类时熵为 1，达到最大。
 
 **04-03　A**　哪种二分类分布熵最大？
 
@@ -3457,11 +3551,15 @@ H₀ 为斜率等于零，备择为不等于零。用 |t| 与临界值比较。d
 - B × A single class　已经确定。
 - C × A strongly dominant class　比对半分更好猜。
 
+> **详细解析**　熵衡量“下一个样本有多难猜”。二分类时 p = 0.5 的对半分布最难猜，熵达到最大值 1 bit。只有一个类别时结果完全确定，熵为 0。一类明显占多数（比如 0.9/0.1）时比较好猜，熵约 0.47，低于对半分。c 类均匀分布时的最大熵是 log₂c。
+
 **04-04　A**　零概率项如何处理？
 
 - A ✓ Use its limiting contribution of zero　按极限记零。
 - B × Evaluate log of zero directly　对数在这里无定义。
 - C × Add one bit　没出现的项不贡献信息。
+
+> **详细解析**　某类比例 p = 0 时，log₂0 没有定义，但极限 lim(p→0) p·log₂p = 0，所以约定 0·log₂0 = 0，该项不贡献任何熵。直觉上，没出现的类别不带来不确定性。不能直接代入 log 0，也不存在“加 1 bit”的规则。纯节点的熵为 0 就是这样算出来的。
 
 **04-05　B**　以 bit 计熵用什么底？
 
@@ -3469,11 +3567,15 @@ H₀ 为斜率等于零，备择为不等于零。用 |t| 与临界值比较。d
 - B ✓ Base two　二进制信息量。
 - C × Natural logarithm without conversion　自然对数直接得到 nat。
 
+> **详细解析**　熵以 bit 为单位时用以 2 为底的对数：H = −Σ p log₂ p，对应二进制信息量。用自然对数 ln 得到的单位是 nat，用 log₁₀ 得到 hartley/dit。计算器没有 log₂ 键时，用换底公式 log₂p = ln p / ln 2。考试要求写 bit 时，底数用错就会丢分。
+
 **04-06　B**　算增益要减什么？
 
 - A × The largest child entropy　不能只看最乱的一组。
 - B ✓ Weighted child entropy　按各组所占比例加权。
 - C × Feature cardinality　取值个数不是条件熵。
+
+> **详细解析**　信息增益 IG = H(父节点) − Σ (|Sᵥ|/|S|)·H(Sᵥ)。减去的是各子节点熵的加权平均，也叫条件熵。只减最乱那一组的熵是错的，因为每组的大小不同，必须加权。特征取值的个数（cardinality）不是熵，不能直接减。
 
 **04-07　B**　条件熵的分支权重？
 
@@ -3481,11 +3583,15 @@ H₀ 为斜率等于零，备择为不等于零。用 |t| 与临界值比较。d
 - B ✓ Branch size divided by parent size　这一支分到多少行。
 - C × Its majority fraction　描述组内比例而非组的大小。
 
+> **详细解析**　条件熵里每个分支的权重 = 该分支的样本数 / 父节点的样本数，即这一支分到的比例。比如 8 行中有 3 行 Hair = blonde，权重就是 3/8。用倒数会放大小分支的影响；某分支内多数类的比例描述的是组内混乱程度，不是组的大小。
+
 **04-08　C**　ID3 如何选择分裂属性？
 
 - A × Largest remaining entropy　那会留下最多混乱。
 - B × Smallest parent entropy　同一节点父熵固定。
 - C ✓ Largest information gain　切完不确定性降得最多。
+
+> **详细解析**　ID3 在每个节点计算所有候选特征的 IG，选 IG 最大的特征分裂，也就是切完后不确定性下降最多的那个。在同一个节点，父节点熵对所有候选都一样，比较父熵没有意义。“选剩余熵最大”方向反了。等价说法：选条件熵（加权子熵）最小的特征。
 
 **04-09　C**　每支类别比例都不变会怎样？
 
@@ -3493,11 +3599,15 @@ H₀ 为斜率等于零，备择为不等于零。用 |t| 与临界值比较。d
 - B × Strictly negative　分布不变就没有变化。
 - C ✓ Zero　加权后还是原来的熵。
 
+> **详细解析**　如果每个分支的类别比例都和父节点完全相同，那么每个子节点的熵都等于父节点的熵，加权平均后仍然等于父熵，IG = 0，这次分裂毫无信息量。IG 不会为负（条件熵不超过原熵）。只有把数据切成全纯的分支，IG 才会等于整个父熵。
+
 **04-10　B**　唯一 ID 为什么可能高分？
 
 - A × It generalises to unseen identifiers　新标识没有对应旧分支。
 - B ✓ It produces pure singleton leaves　每人一堆让训练熵变零。
 - C × It forces identical class proportions　单人堆只有一类。
+
+> **详细解析**　唯一标识（如学号、ID）每个取值只对应一个样本，切分后每个分支只有一个人，必然是纯的，条件熵为 0，于是 IG 等于父熵，达到最大。但新样本的 ID 在训练集里不存在，对应不到任何分支，完全不能泛化。这就是 IG 偏爱多取值特征的问题，C4.5 用 Gain Ratio 来纠正。单人堆只有一个类，不存在“类别比例相同”。
 
 **04-11　B**　进入金发分支后用哪些行？
 
@@ -3505,11 +3615,15 @@ H₀ 为斜率等于零，备择为不等于零。用 |t| 与临界值比较。d
 - B ✓ Only blonde examples　此时这部分才是父集合。
 - C × Only previously misclassified rows　这是按错误再加权的思路。
 
+> **详细解析**　ID3 是递归的：进入 Hair = blonde 分支后，这个子节点的“父集合”就只剩金发的样本（Tutorial 中是 Sarah、Dana、Annie 三人），后续的熵和 IG 都只用这几行计算。用全部原始数据，会混入走了其他分支的人。“只用之前分错的行”是 boosting 重新加权的思路，不是决策树。
+
 **04-12　B**　特征用完仍有冲突怎么办？
 
 - A × A new test on the target　用答案作输入会泄漏。
 - B ✓ The local majority class　用当前叶内多数。
 - C × A guaranteed pure split　已无可切特征。
+
+> **详细解析**　停止条件之一：特征已经用完，但节点里仍有不同类别（数据冲突或有噪声）。这时叶子取节点内的多数类作为预测，平票时要说明处理规则。不能拿目标变量本身做测试（那是数据泄漏）。既然没有特征可用，也就不可能保证得到纯分裂。
 
 **04-13　A**　为什么剪枝？
 
@@ -3517,17 +3631,23 @@ H₀ 为斜率等于零，备择为不等于零。用 |t| 与临界值比较。d
 - B × To force every leaf to be pure　这常要继续长树。
 - C × To maximise training depth　剪枝减少深度。
 
+> **详细解析**　剪枝（pruning）删掉只在训练集上有用、在验证集上没有帮助的子树，减少树对噪声的拟合，降低方差、改善泛化。要让每片叶子都纯，通常得继续长树，和剪枝方向相反。剪枝会减少深度，不会增加。分为预剪枝（提前停止）和后剪枝（先长满再剪）。
+
 **04-14　B**　C4.5 有什么改进？
 
 - A × Requiring complete numeric data　它还能处理缺失。
 - B ✓ Handling continuous attributes　可利用数值切分。
 - C × Replacing splits with distance votes　仍然是树。
 
+> **详细解析**　C4.5 相对 ID3 的改进：能处理连续数值特征（寻找最佳阈值做二分）、能处理缺失值、用 Gain Ratio 替代 IG、支持剪枝。所以它不要求数据完整，也仍然是树结构，没有用距离投票。Weka 中的实现叫 J48。
+
 **04-15　B**　新样本怎样过树？
 
 - A × Recompute all gains with its true label　预测时无真标签。
 - B ✓ Follow feature tests to a leaf　沿条件走到结论。
 - C × Average every leaf equally　只走匹配路径。
+
+> **详细解析**　用训练好的树预测时，从根节点开始，按新样本的特征值回答每个节点的测试，沿对应分支一路走到叶子，叶子上的类别就是预测结果。预测时不知道真实标签，也不需要重新计算 IG。只走与样本匹配的那一条路径，不是把所有叶子平均。Tutorial 中 X = (blonde, …, Lotion = no) 走到 sunburned。
 
 ## 05　Naïve Bayes
 
@@ -3537,11 +3657,15 @@ H₀ 为斜率等于零，备择为不等于零。用 |t| 与临界值比较。d
 - B × P(x given c)　固定类别看证据的似然。
 - C ✓ P(c)　还没看特征的类别比例。
 
+> **详细解析**　先验（prior）P(c) 是还没看到任何特征时各类别出现的比例，用该类样本数除以总数 N 估计。P(c|x) 是看到特征后的后验（posterior），是最终要比较的量。P(x|c) 是似然（likelihood）：已知属于类 c 时观察到 x 的概率。三者的关系：后验 ∝ 似然 × 先验。
+
 **05-02　B**　朴素假设究竟是什么？
 
 - A × All features are marginally independent　漏了给定类别这个条件。
 - B ✓ Features are independent given the class　限定类别再拆乘积。
 - C × All classes have equal priors　类占比可以不同。
+
+> **详细解析**　朴素贝叶斯的“朴素”假设是条件独立：在给定类别的前提下，各特征相互独立，所以 P(x₁,…,xₙ|c) = Π P(xᵢ|c)。它并不要求特征在整体上（不看类别时）独立，“marginally independent”少了“给定类别”这个关键条件。各类先验可以不同，算法也不假设先验相等。
 
 **05-03　B**　购买者中重型机占比分母是谁？
 
@@ -3549,11 +3673,15 @@ H₀ 为斜率等于零，备择为不等于零。用 |t| 与临界值比较。d
 - B ✓ Number of Yes rows　竖线后限定购买者。
 - C × All laptops　这是联合频率的分母。
 
+> **详细解析**　P(Heavy | Buy = Yes) 竖线后面是条件，表示只在购买者中统计。所以分母是 Buy = Yes 的行数，分子是其中 Heavy 的行数。用 Heavy 的行数当分母，算出来的是 P(Yes | Heavy)，方向反了。用全部笔记本当分母，算的是联合频率 P(Heavy, Yes)。条件概率的分母永远是竖线后面那个条件的计数。
+
 **05-04　C**　固定查询怎样给每类评分？
 
 - A × Sum of conditional likelihoods　联合概率在假设下要相乘。
 - B × Prior alone　忽略了机器规格。
 - C ✓ Prior times the product of conditional likelihoods　先验只乘一次。
+
+> **详细解析**　对固定的查询，每一类的得分 score(c) = P(c) × Π P(xᵢ|c)：先验只乘一次，每个特征各乘一个条件概率。在独立假设下联合似然是乘积，不是求和。只看先验等于完全忽略这台机器的规格。比较各类得分取最大，就是 MAP 决策。
 
 **05-05　A**　为什么比大小时可略掉证据概率？
 
@@ -3561,11 +3689,15 @@ H₀ 为斜率等于零，备择为不等于零。用 |t| 与临界值比较。d
 - B × It always equals one　特定输入概率一般小于一。
 - C × It depends only on the chosen class　查询没变，分母相同。
 
+> **详细解析**　贝叶斯公式的分母 P(x) 是这个查询本身出现的概率，对所有候选类别都相同。所有得分同除一个相同的正数，不会改变它们的排名，所以比大小（argmax）时可以省略。P(x) 一般小于 1，并不等于 1；它只取决于查询，与选哪个类别无关。如果需要真正的后验概率，就用归一化补回来。
+
 **05-06　C**　如何把原始分变为后验？
 
 - A × Divide by the largest　只会让最大项等于一。
 - B × Subtract the prior　相减不能归一化。
 - C ✓ Divide each by their sum　使概率合计为一。
+
+> **详细解析**　各类原始得分之和就是 P(x) 的估计。把每个得分除以所有得分的和，结果合计为 1，就是后验概率：P(c|x) = score(c) / Σ score。只除以最大值，最大那项变成 1，但总和不为 1。减去先验不是归一化操作。Tutorial 中 0.0556 / (0.0556 + 0.004) = 0.933 就是这样算的。
 
 **05-07　A**　未平滑时一个因子为零会怎样？
 
@@ -3573,11 +3705,15 @@ H₀ 为斜率等于零，备择为不等于零。用 |t| 与临界值比较。d
 - B × It zeros all other classes　别的类别有自己的计数。
 - C × It is silently skipped　这会改变已指定的模型。
 
+> **详细解析**　连乘中只要有一个因子为 0，整个乘积就是 0。所以某个特征值在类 c 中从未出现（P = 0）时，不管其他证据多有利，类 c 的得分都被一票否决。这只影响这一类，其他类有各自的计数。题目没要求平滑时不能悄悄跳过这一项。解决办法是 Laplace 平滑：(计数 + 1) / (类内总数 + 取值个数)。
+
 **05-08　B**　所有类别原始分都为零？
 
 - A × The first class has posterior one　顺序不提供概率。
 - B ✓ Normalisation is undefined　分母也为零。
 - C × Every posterior is zero　后验不能合计为零。
+
+> **详细解析**　如果所有类的原始得分都是 0，归一化的分母 Σ score = 0，除以 0 没有定义，无法得到后验。不能因为某类排在前面就给它概率 1；后验概率之和必须是 1，也不可能全为 0。这种情况正说明需要平滑。考试中遇到时，应写明“无法归一化”并指出零频问题。
 
 **05-09　B**　连续温度怎样处理？
 
@@ -3585,11 +3721,15 @@ H₀ 为斜率等于零，备择为不等于零。用 |t| 与临界值比较。d
 - B ✓ Discretise it into intervals　把区间当离散值。
 - C × Use it as a new class label　目标变量没有变。
 
+> **详细解析**　课件处理连续特征有两种方法：一是离散化（discretise），把温度分成若干区间，比如 cold/mild/hot，再像类别特征一样计数；二是假设每个类内服从正态分布。温度读数本身不是概率，可以超过 1，也可以为负。温度是输入特征，目标变量没有变，不能拿来当类别标签。
+
 **05-10　B**　正态特征模型估什么？
 
 - A × One shared class count only　人数不足以描述数值分布。
 - B ✓ A mean and standard deviation per class　各类分布可以不同。
 - C × Only the maximum temperature　极值不决定正态密度。
+
+> **详细解析**　高斯朴素贝叶斯在每个类内分别估计该特征的均值 μ_c 和标准差 σ_c，再用正态密度函数计算 P(x|c)，比较各类密度的大小。不同类别的分布可以不同，这正是区分类别的依据。只知道类别计数，无法描述数值的分布；极大值也决定不了正态密度。
 
 **05-11　C**　文本分类先验看什么？
 
@@ -3597,11 +3737,15 @@ H₀ 为斜率等于零，备择为不等于零。用 |t| 与临界值比较。d
 - B × Number of distinct words alone　词表规模不等于文档比例。
 - C ✓ Fraction of documents in that class　先验按文档数。
 
+> **详细解析**　文本分类中的先验 P(c) = 该类文档数 / 文档总数，按文档计。按词数（token）计会让长文档权重过大。词表中不同词的个数是 vocabulary 的大小，和文档的类别比例无关。
+
 **05-12　A**　词概率的分母是什么？
 
 - A ✓ All token positions in the class　同一个词出现多次也要计数。
 - B × All distinct words in the vocabulary　只计种类会漏掉重复。
 - C × Documents containing the query　把词频混成文档频率。
+
+> **详细解析**　课件的词袋模型中，P(w|c) = 词 w 在类 c 所有文档中出现的次数 / 类 c 的总词数（所有 token 位置）。同一个词出现多次，就计多次。只数不同的词，会漏掉重复次数。按“包含查询词的文档数”计算，算的是文档频率，不是词频。
 
 **05-13　A**　课件如何对待词表外词？
 
@@ -3609,17 +3753,23 @@ H₀ 为斜率等于零，备择为不等于零。用 |t| 与临界值比较。d
 - B × Create a new target class　词不是类别。
 - C × Give the document posterior one　未知词不能证明类别。
 
+> **详细解析**　按课件的规则，查询中出现训练词表里没有的词时直接忽略，只把词表内的词的概率乘进去。词不是类别，不会因此新建一个目标类。一个未知词也不能证明文档属于哪一类，更不可能让后验变成 1。
+
 **05-14　B**　相关输入有什么隐患？
 
 - A × They force identical priors　先验取决于类频数。
 - B ✓ Related evidence may be counted twice　两个因素可能重复表达同一信息。
 - C × They make prediction impossible in every case　假设不完美仍可能分对。
 
+> **详细解析**　两个高度相关的特征其实在表达同一条信息，比如“下雨”和“地面湿”。朴素贝叶斯假设它们条件独立，会把这条证据乘两次，使后验过于自信。这不影响先验，先验只由类别频数决定。即使独立假设不完全成立，NB 往往仍能分对类，因为它只需要排名正确，不需要概率准确。
+
 **05-15　C**　列联表什么范围内概率和为一？
 
 - A × One query value across different classes　条件分母不同。
 - B × All values of all features together　每个属性各自已有一份总量。
 - C ✓ All values of one feature within a fixed class　同类下该属性完整互斥。
+
+> **详细解析**　列联表里，固定一个类别后，同一个特征所有取值的条件概率之和为 1，例如 P(Hair = blonde|S) + P(brown|S) + P(red|S) = 1，因为它们互斥且覆盖了全部情况。同一个取值在不同类别下的概率分母不同，相加没有意义。把所有特征的所有取值加在一起，和等于特征的个数，不是 1。这条可以用来检查自己的表算对没有。
 
 ## 06　Regression & Gradient Descent
 
@@ -3629,11 +3779,15 @@ H₀ 为斜率等于零，备择为不等于零。用 |t| 与临界值比较。d
 - B ✓ Sum of squared vertical residuals　预测和真实的纵向差平方后相加。
 - C × Largest horizontal gap　这里预测的是纵轴。
 
+> **详细解析**　OLS（普通最小二乘）最小化残差平方和 SSE = Σ(yᵢ − ŷᵢ)²，残差是纵向的差（真实值减预测值）。如果只求残差之和，正负会相互抵消（带截距时恰好为 0），无法衡量好坏。回归预测的是纵轴 y，所以看纵向偏差，不是横向距离。平方还让大误差受到更重的惩罚。
+
 **06-02　B**　简单回归斜率含义？
 
 - A × Fitted y at zero x　那是截距。
 - B ✓ Change in fitted y per unit x　每走一格预测变化多少。
 - C × Average residual　描述误差而非斜率。
+
+> **详细解析**　斜率 β₁ 表示 x 每增加 1 个单位，预测的 y 平均变化 β₁。例如 Hubble 数据中 β₁ = 454 km/s/Mpc，表示距离每远 1 Mpc，速度大约快 454 km/s。x = 0 时的预测值是截距 β₀。平均残差与误差有关；带截距的 OLS 平均残差为 0，和斜率无关。
 
 **06-03　B**　含截距拟合线必过哪点？
 
@@ -3641,11 +3795,15 @@ H₀ 为斜率等于零，备择为不等于零。用 |t| 与临界值比较。d
 - B ✓ The pair of sample means　由截距公式得到。
 - C × The largest observation　极值不必在线上。
 
+> **详细解析**　由截距公式 β₀ = ȳ − β₁x̄ 移项得 ȳ = β₀ + β₁x̄，所以带截距的 OLS 直线一定经过均值点 (x̄, ȳ)。这是检查计算结果的好方法。截距不一定是 0，直线未必过原点。最大的观测值不一定落在直线上。
+
 **06-04　B**　通常残差怎样定义？
 
 - A × Fitted minus the response mean　这是解释部分的偏差。
 - B ✓ Observed minus fitted　点比线高就是正。
 - C × Squared observed value　没有比较预测。
+
+> **详细解析**　通常残差 eᵢ = yᵢ − ŷᵢ，等于观测值减拟合值：点在直线上方时残差为正，在下方时为负。ŷ − ȳ 是“回归解释部分”的偏差，用来算 SSR。只把观测值平方，并没有和预测值比较。考试中符号写反会影响后续计算。
 
 **06-05　A**　拟合前绕均值的总变异？
 
@@ -3653,11 +3811,15 @@ H₀ 为斜率等于零，备择为不等于零。用 |t| 与临界值比较。d
 - B × SSR　只计拟合解释的变异。
 - C × SSE　只计没解释掉的部分。
 
+> **详细解析**　SST = Σ(yᵢ − ȳ)² 是总平方和：拟合前，所有点相对均值的总波动，也就是“什么模型都不用、只猜均值”时的误差。SSR = Σ(ŷᵢ − ȳ)² 是被回归线解释的部分，SSE = Σ(yᵢ − ŷᵢ)² 是剩下没解释的部分。带截距的 OLS 有 SST = SSR + SSE。
+
 **06-06　B**　决定系数是哪种比值？
 
 - A × SSE divided by SST　这是未解释比例。
 - B ✓ SSR divided by SST　解释量占总量。
 - C × SSR divided by SSE　分母没有包含全部变异。
+
+> **详细解析**　R² = SSR / SST = 1 − SSE / SST，表示模型解释的变异占总变异的比例，取值在 0 到 1 之间。SSE / SST 是未被解释的比例，等于 1 − R²。SSR / SSE 的分母只是剩余部分，不是总量。样卷 Q2(a)(iii) 就给了 SSE 和 SSR，要求算 R² = SSR / (SSR + SSE)。
 
 **06-07　B**　很强的下降线性趋势？
 
@@ -3665,11 +3827,15 @@ H₀ 为斜率等于零，备择为不等于零。用 |t| 与临界值比较。d
 - B ✓ Negative r and high R squared　r 有方向，平方后只看强度。
 - C × Positive r and low R squared　方向与强度都不对。
 
+> **详细解析**　下降趋势说明 x 和 y 负相关，r 为负；线性关系很强，|r| 接近 1，所以 R² = r² 接近 1。R² 是平方，丢掉了方向，在带截距的 OLS 中不会为负。“r 为正且 R² 很低”在方向和强度上都不对。记住：r 说明方向和强度，R² 只说明强度。
+
 **06-08　A**　双尾斜率检验的原假设？
 
 - A ✓ Population slope equals zero　检验有无线性关系。
 - B × Intercept equals zero　考察的是另一个系数。
 - C × Slope is positive　预先限定了方向。
+
+> **详细解析**　双尾斜率检验的原假设 H₀ 是总体斜率 β₁ = 0（x 和 y 没有线性关系），备择假设 H₁ 是 β₁ ≠ 0。检验的是斜率，不是截距。“斜率为正”预先限定了方向，是单尾检验的备择假设，不能当原假设。假设写的是总体参数 β₁，不是估计值 β̂₁。
 
 **06-09　C**　简单斜率检验的自由度？
 
@@ -3677,11 +3843,15 @@ H₀ 为斜率等于零，备择为不等于零。用 |t| 与临界值比较。d
 - B × n　没扣估计参数。
 - C ✓ n minus two　估了截距与斜率。
 
+> **详细解析**　简单线性回归估计了两个参数（截距和斜率），残差因此失去 2 个自由度，t 检验的自由度为 n − 2。n − 1 只扣了一个参数，那是单样本 t 检验的情况。Hubble 数据中 n = 24，df = 22，临界值 t₀.₀₂₅,₂₂ ≈ 2.074。
+
 **06-10　A**　p 值大于显著性水平时怎么说？
 
 - A ✓ Fail to reject the null　证据不足。
 - B × Prove the null true　没拒绝不代表证明。
 - C × Reject the null　判定方向反了。
+
+> **详细解析**　p 值大于显著性水平 α，说明证据不足，只能说“fail to reject H₀”（不拒绝原假设），不能说“证明 H₀ 为真”，因为没拒绝也可能只是数据太少。p 值大时拒绝 H₀，判断方向就反了。考试用词要准确：reject 或 fail to reject，不要写 accept。
 
 **06-11　C**　逻辑回归里什么量是线性的？
 
@@ -3689,11 +3859,15 @@ H₀ 为斜率等于零，备择为不等于零。用 |t| 与临界值比较。d
 - B × Squared error　损失不等于线性预测子。
 - C ✓ Log odds　对优势取自然对数得到线性项。
 
+> **详细解析**　逻辑回归中线性的是对数几率（log odds）：ln(p / (1 − p)) = β₀ + β₁x。概率 p 本身经过 sigmoid 压缩，与 x 是 S 形关系，不是线性的。平方误差是损失函数，与线性预测部分无关；逻辑回归通常用似然或交叉熵来拟合。
+
 **06-12　C**　其他量固定，x 增一单位，优势怎样变？
 
 - A × Add the coefficient to probability　概率变化依赖起点。
 - B × Multiply by the intercept　截距决定基准。
 - C ✓ Multiply by exp of its coefficient　对数加法变原尺度乘法。
+
+> **详细解析**　由 ln(odds) = β₀ + β₁x，x 增加 1，log odds 增加 β₁，所以 odds 变为原来的 e^β₁ 倍：对数尺度上的加法，在原尺度上是乘法，e^β₁ 就是 odds ratio。概率的变化量取决于起点，不是固定加上 β₁。截距决定基准水平，与每单位的变化无关。
 
 **06-13　C**　梯度下降往哪走？
 
@@ -3701,17 +3875,23 @@ H₀ 为斜率等于零，备择为不等于零。用 |t| 与临界值比较。d
 - B × Always toward zero parameters　最优参数未必在原点。
 - C ✓ Negative gradient　局部降低损失。
 
+> **详细解析**　梯度指向函数上升最快的方向，所以梯度下降沿负梯度方向更新：β ← β − α∇J，每走一小步都让损失下降。沿正梯度走是梯度上升，会让损失变大。最优参数不一定在 0 附近，所以“总是朝 0 走”没有道理。
+
 **06-14　C**　整批更新特点？
 
 - A × Only one row contributes each time　这是逐样本 SGD。
 - B × Only test rows contribute　测试不能用于学习。
 - C ✓ All training rows contribute before the step　先汇总再走一步。
 
+> **详细解析**　Batch（批量）梯度下降先用全部训练样本计算平均梯度，再更新一次参数。每次只用一个样本更新的是随机梯度下降（SGD），每次用一小批的是 mini-batch。测试数据绝不能用于训练。Batch 方法稳定但每一步计算量大。
+
 **06-15　C**　为何两个梯度先全算完？
 
 - A × It removes the learning rate　仍需步长。
 - B × It guarantees convergence for any step size　过大步长仍会发散。
 - C ✓ Both refer to the same parameter point　一次沿同一点的方向走。
+
+> **详细解析**　梯度是在当前参数点计算的。β₀ 和 β₁ 的梯度都必须基于同一组旧参数先算出来，再同时更新。如果先更新 β₀，再用新的 β₀ 去算 β₁ 的梯度，就不是在同一点沿梯度方向走了。同时更新并不能去掉学习率，也不能保证任何步长都收敛：步长太大仍会发散。
 
 ## 07　Neural Networks
 
@@ -3721,11 +3901,15 @@ H₀ 为斜率等于零，备择为不等于零。用 |t| 与临界值比较。d
 - B × Only the target label　预测时没有真值。
 - C × An average of class names　类别名不能这样相加。
 
+> **详细解析**　标准神经元先计算加权和再加偏置：z = Σwⱼxⱼ + b，然后把 z 送进激活函数，输出 f(z)。预测时没有真实标签，激活函数的输入只能是输入特征的加权组合。类别名是文字，不能拿来做加权平均。
+
 **07-02　A**　偏置有什么用？
 
 - A ✓ Shift the decision threshold　改变整体平移量。
 - B × Force every weight positive　不限制权重符号。
 - C × Compute the training loss　损失要比较输出和目标。
+
+> **详细解析**　偏置 b 让决策边界可以平移，也就是调整阈值。没有偏置时，wᵀx = 0 这条边界必须经过原点。b 可以是任意实数，不限制权重的正负。训练损失要比较输出和目标，与偏置的作用无关。可以把 b 看成一个输入恒为 1 的额外权重。
 
 **07-03　C**　二元感知机怎样输出？
 
@@ -3733,11 +3917,15 @@ H₀ 为斜率等于零，备择为不等于零。用 |t| 与临界值比较。d
 - B × Average training targets　不会利用当前输入的权重。
 - C ✓ Threshold the weighted sum　过线与否给两类。
 
+> **详细解析**　简单的二元感知机计算 z = wᵀx + b，然后用阶跃函数：z ≥ 0 输出 1，否则输出 0（等号归哪边要事先声明）。找最近的质心是 k-Means 或最近质心分类器的做法。对训练目标取平均，完全没用到当前输入的加权组合。
+
 **07-04　A**　有限输入下哪种激活在零一之间且呈 S 形？
 
 - A ✓ Sigmoid　可表达二分类概率。
 - B × ReLU　正区间没有上限。
 - C × Hyperbolic tangent　能输出负数。
+
+> **详细解析**　Sigmoid σ(z) = 1 / (1 + e⁻ᶻ) 呈 S 形，对有限的 z，输出严格在 0 和 1 之间，σ(0) = 0.5，适合表示二分类概率。ReLU = max(0, z) 在正半轴没有上限。tanh 的输出在 −1 到 1 之间，可以为负。
 
 **07-05　A**　负输入过 ReLU 怎样？
 
@@ -3745,11 +3933,15 @@ H₀ 为斜率等于零，备择为不等于零。用 |t| 与临界值比较。d
 - B × Return its absolute value　负半轴没有折到正半轴。
 - C × Return it unchanged　只对正输入如此。
 
+> **详细解析**　ReLU(z) = max(0, z)：输入为负时输出 0，为正时原样输出。它不是绝对值函数，不会把负数翻成正数。“原样返回”只对正数成立。负区间梯度为 0，所以有“神经元死亡”的问题。
+
 **07-06　C**　哪个有界且能输出负值？
 
 - A × Sigmoid　标准 sigmoid 为正。
 - B × ReLU　负数被截到零。
 - C ✓ tanh　以零为中心。
+
+> **详细解析**　tanh 的输出范围是 (−1, 1)，有界、以 0 为中心，可以输出负值。标准 sigmoid 的输出都为正，在 (0, 1) 之间。ReLU 把负数截成 0，并且在正方向无上界，所以既不是有界的，也不能输出负值。
 
 **07-07　B**　为什么一个感知机解不了异或？
 
@@ -3757,11 +3949,15 @@ H₀ 为斜率等于零，备择为不等于零。用 |t| 与临界值比较。d
 - B ✓ The classes are not linearly separable　对角线的点不能一刀分开。
 - C × The inputs must be continuous　感知机能接收二元输入。
 
+> **详细解析**　单个阈值感知机的决策边界是一条直线（高维时是超平面）。XOR 的正例 (0,1)、(1,0) 和负例 (0,0)、(1,1) 分别位于两条对角线上，任何一条直线都无法把它们分开，即线性不可分。它只有两个类，与类别数无关；二元输入也完全可以送进感知机。解决办法是加隐藏层。
+
 **07-08　B**　隐藏层全是仿射变换怎样？
 
 - A × Depth alone creates nonlinear boundaries　缺少非线性激活。
 - B ✓ Their composition is still affine　反复乘加可合并。
 - C × The network must output a constant　仍可随输入线性变化。
+
+> **详细解析**　仿射变换（Wx + b）的复合仍然是仿射变换：W₂(W₁x + b₁) + b₂ = (W₂W₁)x + (W₂b₁ + b₂)。所以隐藏层如果没有非线性激活，网络再深也等价于一层线性模型，只能画出线性边界。它不会退化成常数，输出仍随输入线性变化。非线性激活是深度网络表达能力的关键。
 
 **07-09　C**　什么定义了前馈结构？
 
@@ -3769,11 +3965,15 @@ H₀ 为斜率等于零，备择为不等于零。用 |t| 与临界值比较。d
 - B × No backward gradient computation allowed　训练求导不改变前向拓扑。
 - C ✓ No directed cycles in the forward graph　信息向输出流动。
 
+> **详细解析**　前馈（feedforward）网络的连接图没有有向环，信息只从输入层经隐藏层流向输出层。它可以有很多隐藏层。训练时反向传播梯度只是求导的计算方式，不改变网络的前向拓扑。有环的网络是循环神经网络（RNN）。
+
 **07-10　A**　多层感知机为什么属于 eager？
 
 - A ✓ It fits parameters before receiving queries　预测前已经学好权重。
 - B × It searches stored cases for each prediction　这是典型惰性近邻。
 - C × It has a small learning rate　步长与学习时机无关。
+
+> **详细解析**　训练好的多层感知机在收到查询之前，已经把权重全部学好，预测时只需做一次前向计算，所以属于 eager learning。在存储的样本里逐个查找是 kNN 那样的惰性学习。学习率只是步长大小，和“何时学习”无关。样卷 Q1(d) 就考这个区分。
 
 **07-11　A**　课件推荐的二元概率损失？
 
@@ -3781,11 +3981,15 @@ H₀ 为斜率等于零，备择为不等于零。用 |t| 与临界值比较。d
 - B × Cluster SSE　它考察点到质心。
 - C × Information gain　它评价树的分裂。
 
+> **详细解析**　二元概率输出常用二元交叉熵（binary cross-entropy）：L = −[y ln p + (1 − y) ln(1 − p)]，等于对真实类别的预测概率取负对数。Cluster SSE 衡量点到质心的距离，是 k-Means 的目标函数。Information gain 用来评价决策树的分裂。
+
 **07-12　C**　交叉熵最惩罚什么？
 
 - A × High confidence in the correct class　真类概率接近一时损失小。
 - B × Large training-set size by itself　取平均后样本数本身不决定损失。
 - C ✓ Low probability assigned to the true class　真类概率接近零时负对数很大。
+
+> **详细解析**　交叉熵对真实类别的概率 p 取负对数：p → 1 时损失接近 0；p → 0 时 −ln p 趋于无穷，所以“自信却错误”（给真实类别的概率极低）受到的惩罚最大。对真实类别很有把握时损失很小。损失一般按样本取平均，样本数本身不决定损失大小。
 
 **07-13　A**　反向传播计算什么？
 
@@ -3793,17 +3997,23 @@ H₀ 为斜率等于零，备择为不等于零。用 |t| 与临界值比较。d
 - B × The optimal number of classes　类别由任务给定。
 - C × The independent test labels　测试答案来自数据。
 
+> **详细解析**　反向传播（backpropagation）用链式法则，从输出层往回逐层计算损失对每个权重和偏置的梯度，再交给梯度下降去更新参数。类别数由任务决定，不是算出来的。测试标签来自数据本身，反向传播不会产生它们。
+
 **07-14　B**　学习率过大可能怎样？
 
 - A × Guaranteed faster convergence　大步可能反而变差。
 - B ✓ Oscillation or divergence　一步跨过谷底。
 - C × Removal of all hidden units　学习率不改网络结构。
 
+> **详细解析**　学习率太大时，每一步跨得太远，可能越过损失的谷底，在两侧来回震荡，甚至越走越高（发散）。所以“大学习率一定收敛更快”是错的。学习率只控制步长，不会删除隐藏单元。Tutorial 的 Q2 就让你在 Weka 里观察学习率对 MLP 的影响。
+
 **07-15　B**　增加隐藏层如何判断是否有效？
 
 - A × Assume deeper always wins　更深也会过拟合。
 - B ✓ Compare validation performance　检查对新样本的收益。
 - C × Inspect training loss alone　训练改善未必泛化。
+
+> **详细解析**　加隐藏层会提高模型容量，但也可能过拟合、更难训练（例如梯度消失）。是否值得加，要看验证集上的表现有没有提升。“越深越好”不成立。只看训练损失，会偏向更复杂的模型，因为训练损失下降不代表泛化变好。
 
 ## 08　Ensembles
 
@@ -3813,11 +4023,15 @@ H₀ 为斜率等于零，备择为不等于零。用 |t| 与临界值比较。d
 - B × They always share all parameters　共享全部规则会限制差异。
 - C ✓ Their mistakes may differ　别人能纠正某人的错。
 
+> **详细解析**　集成学习有效的两个条件：成员各自比随机猜测好；成员犯的错误不完全相同（多样性）。这样一个成员的错误可以被其他成员的正确票纠正。如果所有成员总是意见一致，集成和单个模型没有区别。共享全部参数的成员实际上是同一个模型，没有多样性。
+
 **08-02　B**　Bagging 抽什么？
 
 - A × Feature names only　这是随机子空间。
 - B ✓ Training rows with replacement　同一行可再出现。
 - C × Held-out test labels　测试集不可训练。
+
+> **详细解析**　Bagging（bootstrap aggregating）对训练集的行做有放回抽样，每次抽出和原数据集同样多的行，同一行可能被抽中多次，每个 bootstrap 样本训练一个成员。只抽特征（列）是 random subspace。测试集的标签绝不能用于训练。
 
 **08-03　B**　抽满原数量为何有人没入选？
 
@@ -3825,11 +4039,15 @@ H₀ 为斜率等于零，备择为不等于零。用 |t| 与临界值比较。d
 - B ✓ Repeated draws can select the same row　重复占了位置。
 - C × All cases are deliberately removed once　遗漏是随机结果。
 
+> **详细解析**　有放回地抽 n 次，某些行会被重复抽中，占掉名额，于是另一些行一次都没被抽到。某行从未被抽中的概率是 (1 − 1/n)ⁿ ≈ 36.8%，这些就是 OOB（out-of-bag）样本。不放回地抽满 n 次，必然覆盖所有行，所以“遗漏”来自有放回抽样的随机性，并不是刻意删除。
+
 **08-04　B**　谁通常能从 Bagging 受益？
 
 - A × A predictor that always returns the same constant　重复抽样不改变结果。
 - B ✓ An unstable decision tree　样本变化造成的波动可被平均。
 - C × A model that ignores training data　没有可平均的训练差异。
+
+> **详细解析**　Bagging 对不稳定的学习器最有效，比如决策树：训练数据稍有变化，树的结构就可能大变（方差高），把多棵树的预测平均或投票，能抵消这种波动。总是输出同一个常数的预测器、或者根本不用训练数据的模型，对抽样变化没有反应，bagging 毫无作用。kNN 比较稳定，所以 bagging 对它提升不大。
 
 **08-05　B**　Bagging 特别针对什么？
 
@@ -3837,11 +4055,15 @@ H₀ 为斜率等于零，备择为不等于零。用 |t| 与临界值比较。d
 - B ✓ Variance　靠组合平滑不同训练结果。
 - C × The available test size　抽的是训练行。
 
+> **详细解析**　Bagging 主要降低方差（variance）：每个成员在不同的 bootstrap 样本上训练，预测各有波动，取平均或投票后更加平滑稳定。它不改变标签集合。它抽的是训练行，不会减少测试集。降低偏差主要靠 boosting。
+
 **08-06　C**　随机子空间直接变什么？
 
 - A × Ground-truth labels　标签不应随意改。
 - B × The meaning of accuracy　评估规则应一致。
 - C ✓ Available features　给各成员看不同列。
+
+> **详细解析**　Random subspace 给每个成员随机分配一部分特征（列），让它们从不同角度看数据，以此制造多样性。真实标签不能改，评估标准也应该保持一致。它对 kNN 这类稳定的学习器尤其有效，因为改变特征会直接改变距离的计算。
 
 **08-07　B**　子空间太小的风险？
 
@@ -3849,11 +4071,15 @@ H₀ 为斜率等于零，备择为不等于零。用 |t| 与临界值比较。d
 - B ✓ Important features may be missing　单个成员证据不足。
 - C × Members necessarily become identical　不同小集合仍可多样。
 
+> **详细解析**　子空间太小，关键特征可能不在某个成员的特征子集里，这个成员证据不足、准确率很低，拖累整体。“每个成员都看到全部特征”描述的是子空间太大的情况。不同的小子集仍然各不相同，成员不会因此完全一样。样卷 Q1(f) 就考子空间太小或太大的后果。
+
 **08-08　C**　每人几乎看全部属性会怎样？
 
 - A × All useful features disappear　保留很多列通常相反。
 - B × Training becomes unsupervised　类标签还在。
 - C ✓ Diversity may fall　特征子集高度重叠。
+
+> **详细解析**　每个成员几乎看全部属性时，大家的特征子集高度重叠，训练出的模型很相似，多样性下降，集成的好处减弱。保留更多列，有用特征只会更多，不会消失。类标签仍在训练中使用，学习仍然是监督的。最好的子空间大小要在个体准确率和多样性之间折中，可以用验证集来选。
 
 **08-09　A**　Boosting 后期关注谁？
 
@@ -3861,11 +4087,15 @@ H₀ 为斜率等于零，备择为不等于零。用 |t| 与临界值比较。d
 - B × Only easy correct examples　方向反了。
 - C × Unseen test cases　不应利用测试反馈。
 
+> **详细解析**　Boosting 按轮依次训练。每一轮之后，提高被分错样本的权重，让下一个模型更关注这些难例，最后按各模型的表现加权投票。只关注容易样本，方向就反了。测试数据不能参与训练。
+
 **08-10　A**　为什么 Boosting 怕错标？
 
 - A ✓ Persistent mistakes attract repeated attention　噪声会被当成难题。
 - B × It removes every hard example　通常提高其权重。
 - C × All rounds are independent　后轮依赖前轮。
+
+> **详细解析**　Boosting 会持续提高反复分错的样本的权重。如果某个样本是标签错误（噪声），它永远“分不对”，权重会越来越大，后面的模型就被迫去拟合噪声，导致过拟合。Boosting 是提高难例的权重，不会删掉它们。各轮之间相互依赖：后一轮依赖前一轮的错误，所以不能独立并行训练。
 
 **08-11　C**　哪种训练天然容易并行？
 
@@ -3873,11 +4103,15 @@ H₀ 为斜率等于零，备择为不等于零。用 |t| 与临界值比较。d
 - B × A single chain of gradient updates　下一步需要旧参数。
 - C ✓ Independent bootstrap fits　各份抽样可分别训练。
 
+> **详细解析**　Bagging 的各个 bootstrap 样本相互独立，每个成员可以同时在不同机器上训练，天然适合并行。Boosting 下一轮要用上一轮的错误来调整权重，只能顺序进行。梯度下降的每一步依赖上一步的参数，也是串行的。
+
 **08-12　A**　课件的模型票重看什么？
 
 - A ✓ Individual accuracy　准确率再除以总和。
 - B × Distance to the query　这是加权近邻的做法。
 - C × Number of class names　类别个数不表示可靠性。
+
+> **详细解析**　课件的加权投票中，模型 i 的票重 wᵢ = 准确率ᵢ / 所有准确率之和，同一类别的票重相加，取总和最大的类别。到查询的距离是加权 kNN 的权重来源，两者不要混淆。类别的个数不能说明模型可不可靠。
 
 **08-13　C**　为什么集成准确率进入平台？
 
@@ -3885,17 +4119,23 @@ H₀ 为斜率等于零，备择为不等于零。用 |t| 与临界值比较。d
 - B × Every model becomes perfect　平台也可远低于满分。
 - C ✓ Extra members repeat existing voting patterns　有效分歧不再增加。
 
+> **详细解析**　成员数增加到一定程度后，新成员的投票模式和已有成员高度重复（彼此相关），带来的有效分歧越来越少，准确率就停在一个平台上，同时计算成本还在线性增长。平台期通常远低于 100%，不代表每个模型都已经完美。这正是 Ensembles Tutorial Q1(d) 的问题。
+
 **08-14　A**　这里的方差描述什么？
 
 - A ✓ Sensitivity to changes in training data　换批样本预测变化多大。
 - B × Systematic miss across training sets　这是偏差。
 - C × Count of input attributes　这是维数。
 
+> **详细解析**　这里的方差（variance）指模型对训练数据变化的敏感程度：换一批训练样本，预测会变化多大。决策树方差高，所以适合用 bagging。“在不同训练集上都系统性地偏离真值”说的是偏差（bias）。输入属性的个数是维度，和方差无关。
+
 **08-15　C**　理想多数票论证靠什么条件？
 
 - A × Perfectly correlated errors　所有人一起错。
 - B × Voters consistently worse than chance　票多会放大错误倾向。
 - C ✓ Independent voters better than chance　正确倾向能累积。
+
+> **详细解析**　Condorcet 陪审团定理：二分类中，如果各投票者相互独立、正确率都高于 0.5，那么人数越多，多数票正确的概率越高。如果错误完全相关，大家一起错，人多也没用。如果投票者比随机猜还差，人数越多，多数票反而越容易错。现实中成员的错误是相关的，所以效果会有上限。
 
 ## 09　Dimension Reduction
 
@@ -3905,11 +4145,15 @@ H₀ 为斜率等于零，备择为不等于零。用 |t| 与临界值比较。d
 - B × Labels necessarily disappear　维数不决定标签。
 - C ✓ Data become sparse relative to the space　局部相似性更难可靠估计。
 
+> **详细解析**　维度灾难：样本数固定时，维度越高，数据在空间里越稀疏，每个点附近都很难找到真正相似的邻居。各点之间的距离也趋于接近，“最近”变得没有区分度，kNN 的局部投票就不可靠了。稀疏不等于所有样本都相同；维度多少也不决定标签是否存在。应对方法是特征选择或特征变换。
+
 **09-02　B**　什么保留部分原列？
 
 - A × PCA projection　构造新轴。
 - B ✓ Feature selection　直接留或删。
 - C × A general rotation of axes　旋转通常混合多列。
+
+> **详细解析**　特征选择（feature selection）从原有列里挑出一个子集，列名和含义都保留，结果容易解释。PCA 构造的是新坐标轴（主成分），每个主成分都是原来多列的线性组合，属于特征变换。一般的坐标旋转也会把多列混在一起，不再是原来的列。
 
 **09-03　B**　Filter 为什么不依赖分类器？
 
@@ -3917,11 +4161,15 @@ H₀ 为斜率等于零，备择为不等于零。用 |t| 与临界值比较。d
 - B ✓ It scores features without repeatedly fitting that classifier　按统计准则评分。
 - C × It always learns a neural network　反而绑定模型。
 
+> **详细解析**　Filter（过滤法）用统计准则（比如信息增益、相关系数）给每个特征打分，不需要反复训练目标分类器，所以与分类器无关，而且速度快。它并非不用标签：信息增益就需要类别标签来计算。总是训练神经网络，反而把方法绑定在某个特定模型上了。
+
 **09-04　C**　逐列排名会漏什么？
 
 - A × Individual scores　单列得分正是它计算的。
 - B × The original feature names　仍然选择原列。
 - C ✓ Feature interactions　单看不强，组合可能很强。
+
+> **详细解析**　逐列（univariate）排名只看每个特征单独的得分，会漏掉特征之间的交互：有些特征单独看很弱，组合起来却很强（典型例子是 XOR）。它也看不出两个高分特征其实高度冗余。单列得分本来就是它算的东西，原特征名也仍然保留，所以另外两个选项都不对。
 
 **09-05　A**　Wrapper 怎样评价子集？
 
@@ -3929,11 +4177,15 @@ H₀ 为斜率等于零，备择为不等于零。用 |t| 与临界值比较。d
 - B × Use only alphabetical order　名称不反映效果。
 - C × Always use the largest eigenvalue　那是投影的方差线索。
 
+> **详细解析**　Wrapper（包装法）把选定的学习器“包”进来：用候选特征子集训练这个模型，看它在验证数据上的表现，以此评价子集好坏。它直接衡量组合效果，但代价是需要反复训练、速度慢。按字母顺序挑特征毫无依据。最大特征值是 PCA 判断投影方向的依据，和 wrapper 无关。
+
 **09-06　B**　换成树为何要重看近邻挑出的列？
 
 - A × Trees require the same distance function　树按条件切分。
 - B ✓ Learners have different inductive biases　两者利用特征的方式不同。
 - C × Wrapper subsets are universally optimal　它绑定具体学习器和搜索。
+
+> **详细解析**　Wrapper 选出的子集带着被包装学习器的归纳偏置。kNN 依赖距离，所有特征都会影响距离；决策树按条件逐个切分，会自己挑重要特征。两者利用特征的方式不同，对 kNN 最好的子集不一定对树最好，换学习器就要重新做选择。这正是 DR Tutorial Q2 的结论。树不使用距离函数；wrapper 的结果也不是普遍最优的。
 
 **09-07　B**　前向选择从哪开始？
 
@@ -3941,11 +4193,15 @@ H₀ 为斜率等于零，备择为不等于零。用 |t| 与临界值比较。d
 - B ✓ An empty feature set　逐列添加。
 - C × All principal components　这不是原列搜索。
 
+> **详细解析**　前向选择（forward selection）从空集出发，每一步加入一个让评分提升最多的特征，直到不再提升为止。从全部特征开始、逐个删除的是后向消除（backward elimination）。主成分不是原来的列，不属于这种子集搜索。
+
 **09-08　C**　后向消除每步怎么办？
 
 - A × Add one previously absent feature　这是向前加。
 - B × Rotate every axis　这是变换思路。
 - C ✓ Remove one feature from the current set　比较删一列后的结果。
+
+> **详细解析**　后向消除从全部特征开始，每一步尝试删掉一列，比较删后的评分，保留最好的剩余集合，直到再删就会变差。“加入一个原本不在的特征”是前向选择的做法。旋转坐标轴是特征变换的思路。
 
 **09-09　C**　贪心搜索为何结果不同？
 
@@ -3953,11 +4209,15 @@ H₀ 为斜率等于零，备择为不等于零。用 |t| 与临界值比较。d
 - B × A dataset has only one possible subset　每列都有留删选择。
 - C ✓ Earlier choices constrain later candidates　路径不同可能陷入不同局部解。
 
+> **详细解析**　前向选择和后向消除都是贪心搜索：每一步只看眼前最好的选择，选了就不回头。早期的选择限制了后面能走的路径，所以从不同起点出发，可能停在不同的局部最优。两者都不会评估所有子集；每列都可以选或不选，所以存在很多种子集。样卷 Q1(h) 考的就是这一点。
+
 **09-10　A**　穷举为什么贵？
 
 - A ✓ The subset count grows exponentially　每多一列选择组合就翻倍。
 - B × Only the empty set is checked　穷举要访问所有子集。
 - C × All features are averaged once　这无法比较不同组合。
+
+> **详细解析**　每个特征都有“选”和“不选”两种状态，d 个特征一共 2ᵈ 个子集（包括空集），数量随 d 呈指数增长：13 个特征有 8192 个，30 个特征超过 10 亿个。所以穷举不可行，才需要贪心搜索。穷举必须检查所有子集，不是只检查空集；把特征平均一次也没法比较不同组合。
 
 **09-11　C**　协方差 PCA 先做什么？
 
@@ -3965,11 +4225,15 @@ H₀ 为斜率等于零，备择为不等于零。用 |t| 与临界值比较。d
 - B × Remove the observation with largest variance　没有这个必需步骤。
 - C ✓ Subtract column means　把坐标原点移到数据中心。
 
+> **详细解析**　协方差 PCA 的第一步是中心化：每列减去该列的均值（Y = X − x̄），把坐标原点移到数据中心，然后计算协方差矩阵 C = YᵀY / (n − 1)。PCA 是无监督方法，不用目标排序。删除方差最大的样本也不是必需的步骤。如果各列量纲差别很大，还应该再做标准化。
+
 **09-12　B**　第一主轴取哪个方向？
 
 - A × Minimum classification error　未使用类别监督。
 - B ✓ Maximum projected variance　保留最多展开程度。
 - C × Smallest eigenvalue　选到变化最少的方向。
+
+> **详细解析**　第一主成分是让数据投影后方差最大的方向，也就是协方差矩阵最大特征值对应的特征向量，能保留最多的“展开程度”。PCA 不使用类别标签，所以不是“分类误差最小”的方向。最小特征值对应的方向，数据几乎不变化，通常是最先被舍弃的。
 
 **09-13　C**　主方向怎样排序？
 
@@ -3977,17 +4241,23 @@ H₀ 为斜率等于零，备择为不等于零。用 |t| 与临界值比较。d
 - B × By row order　换行不改变协方差。
 - C ✓ By decreasing eigenvalue　特征值给对应方差。
 
+> **详细解析**　主成分按对应的特征值从大到小排序，特征值就是数据在该方向上的方差。PC1 方差最大，PC2 次之，依此类推。保留前 k 个，解释的方差比例 = 前 k 个特征值之和 / 全部特征值之和。特征名长度和行的顺序都不影响协方差矩阵。
+
 **09-14　B**　标准 PCA 不同分量具有什么性质？
 
 - A × They are necessarily independent　不相关不足以推出独立。
 - B ✓ They are uncorrelated　协方差在主轴系对角化。
 - C × They are always original columns　一般由多列线性组合。
 
+> **详细解析**　在主成分坐标系里，协方差矩阵被对角化，不同主成分得分之间的协方差为 0，也就是互不相关。不相关不等于统计独立：只有在联合正态等特殊情况下两者才等价。主成分一般是多个原始列的线性组合，不是原来的某一列。
+
 **09-15　A**　PCA 为什么可能丢掉有用预测信号？
 
 - A ✓ A low-variance direction may separate classes　保方差不直接看标签。
 - B × It maximises supervised accuracy　优化的是方差。
 - C × It always keeps every direction　降维会舍弃部分方向。
+
+> **详细解析**　PCA 只按方差挑方向，不看类别标签。真正能把两类分开的信息，可能恰好在一个方差很小的方向上，PCA 降维时会把它舍弃，分类效果反而变差。PCA 优化的是保留的方差，不是有监督的准确率。降维的本意就是舍弃部分方向，所以“总是保留所有方向”不对。
 
 ## 10　Clustering I · k-Means
 
@@ -3997,11 +4267,15 @@ H₀ 为斜率等于零，备择为不等于零。用 |t| 与临界值比较。d
 - B × Maximum within-group spread　会使组不紧凑。
 - C ✓ High within-group similarity　同簇成员尽量像。
 
+> **详细解析**　聚类的目标是让同一簇内的样本尽量相似（簇内紧凑），不同簇之间尽量不同（簇间分离）。聚类是无监督的，训练时没有标准类别，谈不上“复现给定标签”。“簇内差异最大”方向完全反了，那样的分组没有意义。
+
 **10-02　A**　k-Means 的 k 是什么？
 
 - A ✓ Number of clusters　要划分的组数。
 - B × Number of neighbours voting　那是 kNN。
 - C × Number of update rounds　迭代直到满足停止条件。
+
+> **详细解析**　k-Means 的 k 是要划分的簇数，需要事先指定。参与投票的邻居数是 kNN 的 k，两个“k”经常被拿来对比考。迭代次数不是 k：算法一直重复，直到分配不再变化或者满足停止条件。
 
 **10-03　B**　已有分组怎样求质心？
 
@@ -4009,11 +4283,15 @@ H₀ 为斜率等于零，备择为不等于零。用 |t| 与临界值比较。d
 - B ✓ Mean of each coordinate in the cluster　每列单独求组内均值。
 - C × Farthest example　极端点不代表均值。
 
+> **详细解析**　已知各簇成员时，质心 = 簇内所有点逐坐标（逐列）求平均。例如 Clustering Tutorial Q1 中，C1 = {x1, x3, x7, x8} 的 f1 均值是 (5.1 + 5.3 + 6.9 + 5.5) / 4 = 5.7。聚类没有类别标签，谈不上“最常见的类别”。最远的点是极端点，不能代表中心。
+
 **10-04　C**　质心必须是原来的点吗？
 
 - A × Yes, it must be the oldest point　均值不看到达顺序。
 - B × Yes, it must be an outlier　离群值通常偏离中心。
 - C ✓ No, it can lie between points　平均坐标可能从未出现。
+
+> **详细解析**　质心是坐标的平均值，不一定和任何一个真实样本重合，可能落在几个点之间的空白位置。它与样本到达的先后顺序无关。离群点通常远离中心，不会是质心。如果要求中心必须是真实样本，那是 k-medoids 方法。
 
 **10-05　C**　给了初始中心下一步是什么？
 
@@ -4021,11 +4299,15 @@ H₀ 为斜率等于零，备择为不等于零。用 |t| 与临界值比较。d
 - B × Choose a new k for every point　同一轮簇数固定。
 - C ✓ Assign each point to its closest centre　先确定成员。
 
+> **详细解析**　给定初始中心后，k-Means 的下一步是分配（assignment）：计算每个点到所有中心的距离，把它分给最近的中心。然后才是更新（update）：重新计算质心。没有给标签，无法计算有监督的准确率。同一轮里 k 是固定的，不会给每个点重新选 k。
+
 **10-06　C**　一轮批量分配用哪套中心？
 
 - A × A different randomly chosen set per point　破坏同一轮比较基础。
 - B × Only the global mean　忽略各簇中心。
 - C ✓ One fixed set for the whole pass　先统一分配再更新。
+
+> **详细解析**　标准（批量）k-Means 的一轮分配中，所有点都和同一组固定的旧中心比较；等全部点都分配完，再统一更新中心。如果给每个点随机换一组中心，比较就失去了共同基础。只用全局均值会忽略各簇的中心。边分配边更新中心是另一种在线变体，不是标准做法。
 
 **10-07　B**　只比最近时什么可以代替欧氏距离？
 
@@ -4033,11 +4315,15 @@ H₀ 为斜率等于零，备择为不等于零。用 |t| 与临界值比较。d
 - B ✓ Squared Euclidean distance　非负距离平方保序。
 - C × Signed coordinate sum　正负可能抵消。
 
+> **详细解析**　只需要判断“哪个中心最近”时，可以用欧氏距离的平方代替欧氏距离：距离非负，平方是单调递增的，排序结果不变，还省去开根号。最小化距离倒数，等于去找最远的中心。坐标的带符号求和会正负抵消，不能表示距离。
+
 **10-08　A**　k-Means 目标由什么相加？
 
 - A ✓ Squared distances to assigned centroids　只看自己所属中心。
 - B × Distances to every other centre　把其他簇也算了进去。
 - C × Absolute errors in class labels　没有监督标签。
+
+> **详细解析**　k-Means 的目标函数 SSE = Σ_簇 Σ_点 ‖x − μ‖²：每个点只计算到自己所属簇质心的距离平方，再全部加起来。把到其他簇中心的距离也加进去，就不是这个目标了。聚类没有监督标签，也就没有“标签误差”。
 
 **10-09　B**　为何多次重启？
 
@@ -4045,11 +4331,15 @@ H₀ 为斜率等于零，备择为不等于零。用 |t| 与临界值比较。d
 - B ✓ Different local solutions may occur　不同起点可能收敛到不同分组。
 - C × The feature count must change　只需换初始中心。
 
+> **详细解析**　k-Means 只能保证收敛到局部最优，结果取决于初始中心：起点不同，可能停在不同的分组和 SSE。所以要用不同的随机种子多次运行，保留 SSE 最小的那次。单次运行不保证得到全局最优。重启只需要换初始中心，不用改特征数。Clustering Tutorial Q4 就是观察换种子后 SSE 的变化。
+
 **10-10　B**　什么形状会让标准方法为难？
 
 - A × Separated compact spherical groups　正适合中心距离。
 - B ✓ Interlocking crescents　最近均值难沿弯曲边界分配。
 - C × Tight groups far apart　相对容易区分。
+
+> **详细解析**　k-Means 按“离哪个均值最近”来分配，边界是直线（Voronoi 划分），适合紧凑、近似球形、大小相近的簇。两个相互嵌套的弯月形，它沿直线切开，会把每个月牙劈成两半。彼此分开的紧凑球形簇正是它擅长处理的情况。
 
 **10-11　C**　一个极端点为何能影响结果？
 
@@ -4057,11 +4347,15 @@ H₀ 为斜率等于零，备择为不等于零。用 |t| 与临界值比较。d
 - B × It switches the method to median updates　标准算法不自动切换。
 - C ✓ It can shift the arithmetic mean　质心跟着偏移。
 
+> **详细解析**　质心是算术平均，每个成员都参与计算。一个极端点会把均值明显拉向自己，导致质心偏移，进而影响其他点的分配。标准 k-Means 不会自动忽略离群点，也不会自动改用中位数（那是 k-medians）。
+
 **10-12　C**　单位不一致为何要缩放？
 
 - A × Scaling creates labels　不会产生监督答案。
 - B × It guarantees a unique optimum　初始值仍有影响。
 - C ✓ Large numeric ranges can dominate distance　平方差放大大尺度影响。
+
+> **详细解析**　欧氏距离把各维差值平方后相加。如果一列以“元”为单位、另一列以“百分比”为单位，数值范围大的那一列会主导距离，其他特征几乎不起作用。所以聚类前要缩放特征。缩放不会产生标签；它也不能保证唯一的最优解，初始值仍然有影响。
 
 **10-13　A**　什么时候可以自然停止？
 
@@ -4069,17 +4363,23 @@ H₀ 为斜率等于零，备择为不等于零。用 |t| 与临界值比较。d
 - B × Every point has a unique class label　根本没有类别真值。
 - C × The objective must reach zero　一般数据有簇内差异。
 
+> **详细解析**　自然的停止条件是分配不再改变：成员固定后，再求的均值也就不变，算法已经收敛。也可以设最大迭代次数，或者 SSE 的变化小于某个阈值。聚类根本没有真实类别。SSE 一般不可能降到 0，除非 k 等于点数，或者重复点恰好重合。
+
 **10-14　A**　顺序首领法何时新建组？
 
 - A ✓ Nearest leader is beyond the radius　所有已有组都太远。
 - B × Nearest distance equals the radius　等号按课件加入旧组。
 - C × A point matches an existing leader　应加入该组。
 
+> **详细解析**　Sequential Leader 按顺序处理每个点：找到最近的 leader，如果距离不超过阈值 τ，就加入这一组；如果所有已有的 leader 都超过 τ，就让这个点自立为新 leader。按课件规则，距离恰好等于 τ 时加入旧组。和已有 leader 重合（距离为 0）的点，当然加入那一组。
+
 **10-15　C**　为何不能只挑最小 SSE 的 k？
 
 - A × SSE requires labelled examples　只需点和中心。
 - B × SSE is identical for every k　可用中心数影响误差。
 - C ✓ More groups can mechanically lower SSE　细分可让组内更紧。
+
+> **详细解析**　k 越大，每个簇越小、越紧凑，SSE 会机械地下降，k = N 时 SSE = 0。所以“SSE 最小的 k”永远是最大的那个 k，没有参考意义。应该看 SSE 下降明显变缓的“肘部”，或者用轮廓系数比较不同的 k。SSE 只需要点和中心就能算，不需要标签；它也不是对所有 k 都相同。
 
 ## 11　Clustering II · Validation
 
@@ -4089,11 +4389,15 @@ H₀ 为斜率等于零，备择为不等于零。用 |t| 与临界值比较。d
 - B × One cluster containing everything　这是分裂法起点。
 - C × A labelled majority class　不需要标签。
 
+> **详细解析**　凝聚式（agglomerative）层次聚类自底向上：开始时每个样本自成一簇，每一步合并距离最近的两个簇，直到只剩一个簇。从“所有样本一个簇”开始逐步拆分，是分裂式（divisive）。层次聚类是无监督的，不需要标签。
+
 **11-02　B**　哪种是自上而下？
 
 - A × Agglomerative clustering　从小组逐步合并。
 - B ✓ Divisive clustering　从整体逐步拆分。
 - C × Majority voting　不是构造层次树。
+
+> **详细解析**　分裂式（divisive）聚类自顶向下：从包含所有样本的一个簇开始，逐步拆分，例如 bisecting k-Means 每次挑一个簇一分为二。凝聚式是自底向上地合并。多数投票是集成或 kNN 的决策方式，不用来构造层次树。
 
 **11-03　B**　按距离凝聚下一步合哪两个？
 
@@ -4101,11 +4405,15 @@ H₀ 为斜率等于零，备择为不等于零。用 |t| 与临界值比较。d
 - B ✓ Smallest off-diagonal cluster distance　对角是自己要跳过。
 - C × Smallest diagonal entry　不能和自身合并。
 
+> **详细解析**　凝聚式聚类每一步在距离矩阵里找最小的非对角元素，把对应的两个簇合并。对角线是簇到自身的距离（0），必须跳过，簇不能和自己合并。找最大值，就是去合并最远的两个簇，方向反了。考试画矩阵时，先圈出最小的非对角数。
+
 **11-04　C**　单连接怎样定义？
 
 - A × Maximum cross-cluster pair distance　这是完全连接。
 - B × Distance between means　只看两个中心。
 - C ✓ Minimum cross-cluster pair distance　看最靠近的一对。
+
+> **详细解析**　单链接（single linkage）定义两簇之间的距离为跨簇点对中的最小距离，也就是最靠近的那一对点。最大距离是全链接（complete linkage）。两个簇均值之间的距离是质心法（centroid linkage）。Clustering Tutorial Q2 中，单链接距离 = min(1.204, 0.781) = 0.781。
 
 **11-05　C**　完全连接怎样定义？
 
@@ -4113,11 +4421,15 @@ H₀ 为斜率等于零，备择为不等于零。用 |t| 与临界值比较。d
 - B × Minimum pair distance　这是单连接。
 - C ✓ Maximum cross-cluster pair distance　看最远一对。
 
+> **详细解析**　全链接（complete linkage）定义两簇之间的距离为跨簇点对中的最大距离，也就是最远的一对点。平均距离是平均链接，最小距离是单链接。Tutorial Q2 中，全链接距离 = max(1.204, 0.781) = 1.204。
+
 **11-06　C**　平均连接考虑哪些点对？
 
 - A × Only within-cluster pairs　没有比较两个簇。
 - B × Only the two nearest items　这退化成单连接。
 - C ✓ Every pair with one member from each cluster　跨簇笛卡尔积。
+
+> **详细解析**　平均链接（average linkage）取所有跨簇点对距离的平均：一个点来自簇 A、另一个来自簇 B，共 |A| × |B| 对。只看簇内的点对，根本没有比较两个簇。只看最近的两个点，就退化成了单链接。Tutorial Q2 中，平均链接距离 = (1.204 + 0.781) / 2 = 0.993。
 
 **11-07　B**　哪种连接易链化？
 
@@ -4125,11 +4437,15 @@ H₀ 为斜率等于零，备择为不等于零。用 |t| 与临界值比较。d
 - B ✓ Single　一座近点桥就可拉到一起。
 - C × Average　单个近点会被其他距离稀释。
 
+> **详细解析**　单链接只要两簇之间有一对点很近，就判定两簇很近。一串彼此靠近的点像桥一样，可以把两个本来分开的大簇连成一条长链，这叫链化效应（chaining）。全链接看的是最远的一对点，会抑制长链。平均链接中，单独一对近点会被其他点对的距离平均掉。
+
 **11-08　C**　课件强调哪种怕远端离群点？
 
 - A × Single　取最近而非最远。
 - B × Average　极端距离会被其余点对平均。
 - C ✓ Complete　一个极远点就能决定最大值。
+
+> **详细解析**　全链接取跨簇点对的最大距离，一个极远的离群点就能决定这个最大值，使包含它的簇看起来离所有簇都很远，从而影响合并顺序。单链接取最小值，不受远端点影响。平均链接中，极端距离会被其他点对平均稀释。
 
 **11-09　C**　大小不同的簇合并后怎样更新均距？
 
@@ -4137,11 +4453,15 @@ H₀ 为斜率等于零，备择为不等于零。用 |t| 与临界值比较。d
 - B × Take their minimum　那是单连接更新。
 - C ✓ Weight by group sizes　每个成员贡献同样多的跨簇点对。
 
+> **详细解析**　两个大小不同的簇合并后，新簇到另一簇 K 的平均链接距离应按成员数加权：d(K, I∪J) = (|I|·d(K, I) + |J|·d(K, J)) / (|I| + |J|)，因为每个成员贡献的跨簇点对数量相同。两个旧距离直接平均，会高估小簇的影响。取两者最小值是单链接的更新规则。
+
 **11-10　C**　横切树状图获得什么？
 
 - A × A new training label for every feature　对象是样本而非列。
 - B × The regression slope　树高度与回归无关。
 - C ✓ A partition at that height　相交的树枝各代表一簇。
+
+> **详细解析**　在距离树状图（dendrogram）的某个高度横切一刀，切线穿过几根竖枝就得到几个簇，每根竖枝下面的叶子组成一个簇。这样就得到该高度下的一种划分。它针对的是样本，不是特征，也不会产生训练标签。树的高度表示合并时的距离，与回归斜率无关。
 
 **11-11　C**　轮廓系数的 a 是什么？
 
@@ -4149,11 +4469,15 @@ H₀ 为斜率等于零，备择为不等于零。用 |t| 与临界值比较。d
 - B × Maximum distance to any point　不是极值。
 - C ✓ Mean distance to other members of the same cluster　排除自己再平均。
 
+> **详细解析**　对不是单点簇的样本 i，a(i) 是 i 到本簇其他所有成员的平均距离（不包括它自己），衡量它和本簇有多紧密。到最近外人的距离和 b(i) 有关，但 b 还要按簇求平均。最大距离不是平均值。单点簇的 a 没有定义，通常约定其 s = 0。
+
 **11-12　C**　轮廓系数的 b 是什么？
 
 - A × Smallest distance to an individual outsider　少了按簇平均。
 - B × Mean over every outsider pooled together　丢掉了竞争簇边界。
 - C ✓ Smallest mean distance to a competing cluster　先逐簇求均值再取最小。
+
+> **详细解析**　b(i) 的算法：对每个其他簇，分别计算 i 到该簇所有成员的平均距离，然后取其中最小的那个，也就是“最近的竞争簇”的平均距离。只看到某一个外人的最小距离，少了按簇平均这一步。把所有外人混在一起求平均，就看不出 i 到底离哪个簇近。补充自测 S5 中，点 7 的 b = (6 + 5 + 3) / 3 = 4.667。
 
 **11-13　C**　负的轮廓系数意味着什么？
 
@@ -4161,17 +4485,23 @@ H₀ 为斜率等于零，备择为不等于零。用 |t| 与临界值比较。d
 - B × All distances must be negative　距离非负，差可以为负。
 - C ✓ A competing cluster is closer on average　b 小于 a，可能分错。
 
+> **详细解析**　s(i) = (b − a) / max(a, b)。s 为负，说明 b < a：i 到某个其他簇的平均距离，比到本簇还近，它很可能被分错了簇。完美分离时 s 接近 +1。距离本身都是非负的，但 b − a 这个差可以为负。s 接近 0，表示样本处在两簇的边界上。
+
 **11-14　B**　平均轮廓系数怎样选 k？
 
 - A × Always minimise ASW　低值提示重叠或错分。
 - B ✓ Look for a peak across candidates　兼顾簇内紧凑和簇间分离。
 - C × Choose the largest k by definition　标准是指标表现。
 
+> **详细解析**　平均轮廓系数 ASW 是所有样本 s(i) 的平均，兼顾簇内紧凑和簇间分离。对每个候选 k 分别聚类并计算 ASW，选 ASW 达到峰值的 k。最小化 ASW 是反方向：低值说明簇重叠或分错。“k 越大越好”不成立，判断标准是指标表现。和 SSE 不同，ASW 不会随 k 增大而机械上升。
+
 **11-15　C**　什么属于外部验证依据？
 
 - A × Within-cluster SSE　只用本次分组和坐标。
 - B × Silhouette width alone　仅靠点间距离及分组。
 - C ✓ Independent domain categories　来自分组之外的参照。
+
+> **详细解析**　外部验证（external validation）用聚类结果之外的参照来评价，比如已知的类别标签或领域专家给的分组，看聚类和它们是否吻合。簇内 SSE 和轮廓系数只用这次的分组和点之间的距离，属于内部验证。样卷 Q1(e) 问的就是在什么情形下使用聚类验证指标。
 
 <div style="break-before:page"></div>
 
